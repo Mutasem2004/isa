@@ -1,8 +1,11 @@
 package com.company;
 
-import java.util.ArrayList;
+import com.company.structure.BoardItem;
+import com.company.structure.GameState;
+import com.company.structure.Point;
+import com.company.structure.StartEnd;
+
 import java.util.HashSet;
-import java.util.Set;
 
 public class Main {
 
@@ -14,16 +17,17 @@ public class Main {
         System.out.println(startEnd.equals(startEnd2));
 
         StartEnd[] startEnds = new StartEnd[] {startEnd, startEnd2};
+        Point[] holes = new Point[] {new Point(0, 0)};
 
         BoardItem[][] b1 = new BoardItem[3][3];
         b1[0][0] = BoardItem.Fox;
 
-        GameState s1 = new GameState(b1, startEnds);
+        GameState s1 = new GameState(b1, startEnds, holes);
 
         BoardItem[][] b2 = new BoardItem[3][3];
         b2[0][0] = BoardItem.Fox;
 
-        GameState s2 = new GameState(b2, startEnds);
+        GameState s2 = new GameState(b2, startEnds, holes);
 
         HashSet<GameState> visitedStates = new HashSet<>();
         visitedStates.add(s1);

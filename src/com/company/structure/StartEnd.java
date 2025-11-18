@@ -1,7 +1,7 @@
-package com.company;
+package com.company.structure;
 
 public class StartEnd {
-    Point start, end;
+    public Point start, end;
 
     public StartEnd(Point start, Point end) {
         this.start = start;
